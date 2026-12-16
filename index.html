@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Global Keys | AI Execution Engine & RWA Settlement on Base</title>
+    <title>Nova Global Keys | RWA Settlement, Evidence & Institutional Infrastructure</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,8 @@
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
                 <a href="#overview" class="hover:text-brand-accent transition-colors">Overview</a>
                 <a href="#receipts" class="hover:text-brand-accent transition-colors">BaseScan Receipts</a>
-                <a href="#sdk" class="hover:text-brand-accent transition-colors">SDK Suite</a>
+                <a href="#sdk" class="hover:text-brand-accent transition-colors">Architecture &amp; SDK</a>
+                <a href="#verification" class="hover:text-brand-accent transition-colors">Verification</a>
             </nav>
             <div class="hidden sm:flex items-center space-x-4">
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-brand-accent border border-emerald-500/20">
@@ -77,27 +78,31 @@
                 <span class="bg-gradient-to-r from-brand-accent via-emerald-300 to-brand-cyan bg-clip-text text-transparent">On-Chain RWA Settlement</span>
             </h1>
             <p class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-400 leading-relaxed mb-10">
-                The full tokenisation and settlement stack for Real-World Assets on <strong class="text-slate-200">Base Mainnet</strong>. Plain-language execution backed by an Nova Orchestrator and verified atomic DvP settlement — both legs in a single transaction, or both revert.
+                Modular reconciliation, evidence anchoring, and atomic DvP settlement for Real-World Assets on <strong class="text-slate-200">Base Mainnet</strong>. Backed by the Nova Orchestrator — connecting off-chain treasury ledgers with verifiable on-chain execution.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                <a href="#receipts" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-accent to-emerald-500 text-slate-950 font-bold text-base shadow-xl shadow-emerald-500/20">
+                <a href="#receipts" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-accent to-emerald-500 text-slate-950 font-bold text-base shadow-xl shadow-emerald-500/20 hover:opacity-95 transition-opacity">
                     View BaseScan Receipts
                 </a>
-                <a href="#sdk" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800/90 text-white font-semibold text-base border border-slate-700">
-                    Explore Nova SDK
+                <a href="#sdk" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800/90 text-white font-semibold text-base border border-slate-700 hover:border-slate-500 transition-colors">
+                    Explore Architecture &amp; SDK
                 </a>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
                 <div class="glass-panel p-6 rounded-2xl border border-slate-800/80">
-                    <div class="text-3xl font-extrabold font-mono text-brand-accent mb-1">&lt; $0.002</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-accent mb-1">&lt; $0.002</div>
                     <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Round-Trip Gas Fee</div>
                 </div>
                 <div class="glass-panel p-6 rounded-2xl border border-slate-800/80">
-                    <div class="text-3xl font-extrabold font-mono text-brand-cyan mb-1">Atomic DvP</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-cyan mb-1">Atomic DvP</div>
                     <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Delivery-versus-Payment</div>
                 </div>
                 <div class="glass-panel p-6 rounded-2xl border border-slate-800/80">
-                    <div class="text-3xl font-extrabold font-mono text-blue-400 mb-1">EIP-7702</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400 mb-1">SHA-256</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Zero-PII Evidence Layer</div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800/80">
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono text-blue-400 mb-1">EIP-7702</div>
                     <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Smart Account Delegation</div>
                 </div>
             </div>
@@ -109,10 +114,11 @@
             <div class="text-center mb-12">
                 <h2 class="text-xs font-mono font-semibold text-brand-cyan uppercase tracking-widest mb-3">Proof of Execution</h2>
                 <h3 class="text-3xl font-bold text-white">Verifiable On-Chain Base Mainnet Receipts</h3>
-                <p class="text-sm text-slate-400 mt-3 max-w-2xl mx-auto">No whitepapers or testnet promises. Every contract and settlement transaction is deployed and verifiable on BaseScan.</p>
+                <p class="text-sm text-slate-400 mt-3 max-w-2xl mx-auto">No whitepapers or testnet promises. Every core contract, evidence anchor, and settlement transaction is deployed and verifiable on BaseScan.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+                <!-- Card 1: NVP-1 -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-brand-accent border border-emerald-500/20">ERC-20 Property Asset</span>
                         <span class="text-xs font-mono text-slate-500">Chain ID: 8453</span>
@@ -120,9 +126,11 @@
                     <h4 class="text-lg font-bold text-white mb-1">NVP-1 Permissioned Property Share</h4>
                     <p class="text-xs text-slate-400 mb-4">Whitelisted real estate equity share with contract-level compliance enforcement.</p>
                     <div class="bg-slate-950 p-3 rounded-lg font-mono text-xs text-slate-300 border border-slate-800 mb-4 truncate">0x11b229E0F4a0DAee8B8Bf20BdED941b7ba4E8C4c</div>
-                    <a href="https://basescan.org/address/0x11b229E0F4a0DAee8B8Bf20BdED941b7ba4E8C4c" target="_blank" class="inline-flex items-center text-xs font-semibold text-brand-accent hover:underline">View Contract on BaseScan →</a>
+                    <a href="https://basescan.org/address/0x11b229E0F4a0DAee8B8Bf20BdED941b7ba4E8C4c" target="_blank" rel="noopener" class="inline-flex items-center text-xs font-semibold text-brand-accent hover:underline">View Contract on BaseScan →</a>
                 </div>
-                <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+
+                <!-- Card 2: DKHYR -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-brand-cyan border border-cyan-500/20">Settlement Token</span>
                         <span class="text-xs font-mono text-slate-500">Programmable On-Chain Zakat</span>
@@ -130,9 +138,23 @@
                     <h4 class="text-lg font-bold text-white mb-1">DKHYR Settlement Token</h4>
                     <p class="text-xs text-slate-400 mb-4">Programmable settlement unit with configurable on-chain Zakat calculation.</p>
                     <div class="bg-slate-950 p-3 rounded-lg font-mono text-xs text-slate-300 border border-slate-800 mb-4 truncate">0x9991bE994829601F90328CCF9cee4D1A55ADae70</div>
-                    <a href="https://basescan.org/address/0x9991bE994829601F90328CCF9cee4D1A55ADae70" target="_blank" class="inline-flex items-center text-xs font-semibold text-brand-cyan hover:underline">View Contract on BaseScan →</a>
+                    <a href="https://basescan.org/address/0x9991bE994829601F90328CCF9cee4D1A55ADae70" target="_blank" rel="noopener" class="inline-flex items-center text-xs font-semibold text-brand-cyan hover:underline">View Contract on BaseScan →</a>
                 </div>
-                <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+
+                <!-- Card 3: EvidenceAnchor -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">Audit &amp; Reconciliation</span>
+                        <span class="text-xs font-mono text-slate-500">Zero-PII Proof</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">EvidenceAnchor Registry</h4>
+                    <p class="text-xs text-slate-400 mb-4">Tamper-evident SHA-256 bundle commitments mapped to keccak256 correlation IDs for institutional audit trails.</p>
+                    <div class="bg-slate-950 p-3 rounded-lg font-mono text-xs text-slate-300 border border-slate-800 mb-4 truncate">0xE4646e013fBa05619B4E4b53a645f65270dFbaDB</div>
+                    <a href="https://basescan.org/address/0xE4646e013fBa05619B4E4b53a645f65270dFbaDB" target="_blank" rel="noopener" class="inline-flex items-center text-xs font-semibold text-amber-400 hover:underline">View Contract on BaseScan →</a>
+                </div>
+
+                <!-- Card 4: NovaDvPSettlement -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-md text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">Atomic Execution</span>
                         <span class="text-xs font-mono text-slate-500">Base Mainnet</span>
@@ -146,7 +168,9 @@
                         View Contract on BaseScan <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
                     </a>
                 </div>
-                <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+
+                <!-- Card 5: EIP-7702 -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-md text-xs font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">Account Abstraction</span>
                         <span class="text-xs font-mono text-slate-500">Uniswap V4</span>
@@ -154,10 +178,10 @@
                     <h4 class="text-lg font-bold text-white mb-1">EIP-7702 Single-Tx Pool Deployment</h4>
                     <p class="text-xs text-slate-400 mb-4">Contract delegation, Permit2 approval, and pool seeding in a single atomic payload.</p>
                     <div class="bg-slate-950 p-3 rounded-lg font-mono text-xs text-slate-300 border border-slate-800 mb-4 truncate">0x53bd4a8c3f5ef4f6852efd0e17f8d742d80f274e779b4459266d47c3523481c7</div>
-                    <a href="https://basescan.org/tx/0x53bd4a8c3f5ef4f6852efd0e17f8d742d80f274e779b4459266d47c3523481c7" target="_blank" class="inline-flex items-center text-xs font-semibold text-blue-400 hover:underline">Verify EIP-7702 Tx on BaseScan →</a>
+                    <a href="https://basescan.org/tx/0x53bd4a8c3f5ef4f6852efd0e17f8d742d80f274e779b4459266d47c3523481c7" target="_blank" rel="noopener" class="inline-flex items-center text-xs font-semibold text-blue-400 hover:underline">Verify EIP-7702 Tx on BaseScan →</a>
                 </div>
 
-                <!-- Live Atomic Settlement Proof -->
+                <!-- Card 6: Live Atomic DvP -->
                 <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-md text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">Live Settlement</span>
@@ -172,7 +196,6 @@
                         Verify Settlement on BaseScan <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
                     </a>
                 </div>
-
             </div>
         </div>
     </section>
@@ -180,11 +203,16 @@
     <section id="sdk" class="py-20 border-t border-slate-800/60 bg-slate-950/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-xs font-mono font-semibold text-brand-accent uppercase tracking-widest mb-3">Enterprise Infrastructure</h2>
-                <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">The Nova Software Development Kit</h3>
-                <p class="text-slate-400 max-w-2xl mx-auto">Deploy, settle, and audit permissioned assets in minutes using our open SDK and whitelabel Docker Compose suite.</p>
+                <h2 class="text-xs font-mono font-semibold text-brand-accent uppercase tracking-widest mb-3">Modular Architecture &amp; SDK</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Three-Layer RWA &amp; Treasury Infrastructure</h3>
+                <p class="text-slate-400 max-w-2xl mx-auto">Deploy full-stack permissioned assets or plug in our read-only evidence and reconciliation engine alongside existing custody and OMS rails.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+                    <div class="text-amber-400 text-2xl mb-4"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4 class="text-lg font-bold text-white mb-2">Independent Evidence Node</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Non-custodial checkpoint correlation, fail-closed exception detection, and double-entry treasury ledger verification without replacing existing systems.</p>
+                </div>
                 <div class="glass-panel p-6 rounded-2xl border border-slate-800">
                     <div class="text-brand-accent text-2xl mb-4"><i class="fa-solid fa-code"></i></div>
                     <h4 class="text-lg font-bold text-white mb-2">For Developers</h4>
@@ -205,7 +233,7 @@
     </section>
 
     <!-- INSTITUTIONAL VERIFICATION & INDEXING SECTION -->
-    <section id="verification" class="py-20 border-t border-slate-800/60 bg-slate-950/40">
+    <section id="verification" class="py-20 border-t border-slate-800/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <span class="inline-block bg-emerald-500/10 text-brand-accent text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-md mb-3">Trust &amp; Audit Matrix</span>
@@ -245,7 +273,7 @@
                     </div>
                     <h4 class="text-base font-bold text-white mb-2">Token Discovery</h4>
                     <p class="text-xs text-slate-400 mb-3">Token metadata available via Binance Web3 Terminal.</p>
-                    <a href="https://web3.binance.com/en/token/base/0x9991be994829601f90328ccf9cee4D1A55ADae70" target="_blank" rel="noopener" class="text-brand-accent text-xs font-semibold hover:underline">View on Binance Web3 &rarr;</a>
+                    <a href="https://web3.binance.com/en/token/base/0x9991be994829601f90328ccf9cee4d1a55adae70" target="_blank" rel="noopener" class="text-brand-accent text-xs font-semibold hover:underline">View on Binance Web3 &rarr;</a>
                 </div>
 
                 <!-- EIP-7702 -->
@@ -285,8 +313,21 @@
         </div>
     </section>
 
+    <!-- OPEN-SOURCE REPOSITORY CALLOUT -->
+    <section class="py-14 border-t border-slate-800/60 bg-slate-950/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="glass-panel p-8 rounded-2xl border border-slate-800">
+                <span class="inline-block bg-cyan-500/10 text-brand-cyan text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-md mb-3">Open Architecture &amp; Specs</span>
+                <h3 class="text-2xl font-bold text-white mb-2">Full-Stack Source Code &amp; Technical Handoff</h3>
+                <p class="text-sm text-slate-400 mb-6 max-w-2xl mx-auto">Inspect the FastAPI Treasury &amp; Tokenisation Core, Solidity contracts, Hardhat deployment scripts, and integration specs on GitHub.</p>
+                <a href="https://github.com/rizbot4u/nova-three-layer-RWA-" target="_blank" rel="noopener" class="inline-flex items-center px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-brand-accent font-semibold text-sm border border-slate-700 transition-colors">
+                    <i class="fa-brands fa-github mr-2 text-base"></i> View the Nova Three-Layer RWA Repository →
+                </a>
+            </div>
+        </div>
+    </section>
 
-        <footer class="border-t border-slate-800/80 bg-slate-950 py-12">
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row items-center justify-between gap-8">
                 <div class="text-center md:text-left">
@@ -318,10 +359,5 @@
         </div>
     </footer>
 
-<div style="text-align: center; padding: 20px; margin-top: 20px; border-top: 1px solid #333;">
-<h3>Full-Stack Source Code</h3>
-<p>View the FastAPI backend, Solidity contracts, and Hardhat deployment scripts on GitHub.</p>
-<a href="https://github.com/rizbot4u/nova-three-layer-RWA-" target="_blank" style="color: #00ffcc; text-decoration: underline;">View the Nova Three-Layer RWA Repository →</a>
-</div>
 </body>
 </html>
