@@ -468,3 +468,311 @@
 
 </body>
 </html>
+
+<section class="section" id="ecosystem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">08 / Complete On-Chain Ecosystem Lifecycle</div>
+      <h2>From Cross-Chain Funding to Atomic Subscription, Redemption &amp; Liquidity.</h2>
+      <p class="lead">
+        Every leg of the Nova Global Keys infrastructure is verifiable on Base Mainnet (Chain ID 8453).
+        The sequence starts with cross-chain ETH funding, deploys the settlement token and permissioned property share,
+        seeds Uniswap V4 liquidity via EIP-7702, enforces whitelist compliance, executes atomic DvP in both directions
+        (<strong>Subscribe: DKHYR → NVP-1</strong> and <strong>Redeem: NVP-1 → DKHYR</strong>), and anchors SHA-256 evidence bundles.
+      </p>
+    </div>
+
+    <!-- 1. LIFECYCLE FLOW OVERVIEW -->
+    <h3 class="proof-group-title">1 · End-to-End Operational Flow</h3>
+    <div class="grid four">
+      <article class="card">
+        <div class="tag">01 · Bootstrap &amp; Funding</div>
+        <h3>Cross-Chain ETH &amp; CeFi Inflow</h3>
+        <p>Ethereum Mainnet ETH bridged to Base Treasury via Relay; additional ETH funded from Bybit Hot Wallet 6. Deploys the DKHYR settlement token.</p>
+      </article>
+      <article class="card">
+        <div class="tag">02 · Liquidity &amp; EIP-7702</div>
+        <h3>Uniswap V4 &amp; Smart Account</h3>
+        <p>Treasury executes EIP-7702 delegation and seeds Uniswap V4 liquidity pools via Pool Manager and Position Manager, enabling secondary market liquidity.</p>
+      </article>
+      <article class="card">
+        <div class="tag">03 · Permissioned Assets</div>
+        <h3>NVP-1, NovaAssetNFT &amp; Whitelist</h3>
+        <p>Deploys permissioned ERC-20 NVP-1 and ERC-721 NovaAssetNFT. Treasury executes <code>Set Whitelist()</code> / <code>Whitelist()</code> gates before investor settlement.</p>
+      </article>
+      <article class="card">
+        <div class="tag">04 · Atomic DvP Loop</div>
+        <h3>Subscribe ↔ Redeem ↔ Evidence</h3>
+        <p>Bi-directional atomic DvP settlement via NovaDvPSettlementV2: Investor pays DKHYR for NVP-1 (Buy/Subscribe) or returns NVP-1 for DKHYR (Sell/Redeem). EvidenceAnchor commits SHA-256 bundles.</p>
+      </article>
+    </div>
+
+    <!-- 2. CROSS-CHAIN & CEFI FUNDING LEG -->
+    <h3 class="proof-group-title">2 · Cross-Chain Funding &amp; CeFi Rails (Bootstrap)</h3>
+    <div class="proof-list">
+      <div class="proof-row">
+        <div>
+          <b>Ethereum → Base Relay Bridge (ETH Funding)</b>
+          <span>2026-03-30 · 0.001907145 ETH on Ethereum → 0.001897195 ETH on Base to Treasury</span>
+          <code>From: 0xef362e6f82347d39d4260e6fcd47787dd56671742ccdf2beb8d1054fa2d1b63d → To: 0xe9b72681b4812a9139faa68914a5bc805c28e0853df45c0e05b462f6c06fed4e</code>
+        </div>
+        <a href="https://basescan.org/tx/0xe9b72681b4812a9139faa68914a5bc805c28e0853df45c0e05b462f6c06fed4e" target="_blank" rel="noopener">Base Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Bybit Hot Wallet 6 → Nova Treasury (CeFi Rail Funding)</b>
+          <span>2026-05-05 · 0.00118851 ETH + 0.0017979 ETH from Bybit Hot Wallet 6</span>
+          <code>0xcc422019cc191cb26b750ea9c9be87d7965da16c5228cbef1d69bdcfb244c2f5</code>
+        </div>
+        <a href="https://basescan.org/tx/0xcc422019cc191cb26b750ea9c9be87d7965da16c5228cbef1d69bdcfb244c2f5" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Bybit Hot Wallet 6 → Nova Treasury (Second Inflow)</b>
+          <span>2026-05-05 · 0.0017979 ETH</span>
+          <code>0x77f3dda014924fbe5696df9dc043c1452199fcb4bd160a7c6dfdb7a46a0f0edd</code>
+        </div>
+        <a href="https://basescan.org/tx/0x77f3dda014924fbe5696df9dc043c1452199fcb4bd160a7c6dfdb7a46a0f0edd" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>DKHYR Settlement Token Contract Deployment</b>
+          <span>2026-03-30 · Create: DinarAlKhayr (DKHYR) at 0x9991bE994829601F90328CCF9cee4D1A55ADae70</span>
+          <code>0x69450a01f75505594ca704ff5788a90650a326f8bef13cad168c7e83c1409b22</code>
+        </div>
+        <a href="https://basescan.org/tx/0x69450a01f75505594ca704ff5788a90650a326f8bef13cad168c7e83c1409b22" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+    </div>
+
+    <!-- 3. LIQUIDITY & UNISWAP V4 / EIP-7702 -->
+    <h3 class="proof-group-title">3 · Liquidity Seeding, Swaps &amp; EIP-7702 Smart Account</h3>
+    <div class="proof-list">
+      <div class="proof-row">
+        <div>
+          <b>EIP-7702 Single-Tx Pool Deployment &amp; Execution</b>
+          <span>2026-05-05 · Block 45612513 · Treasury → Uniswap V4 Pool Manager (0x498581fF...) · 0.000990305 ETH</span>
+          <code>0x53bd4a8c3f5ef4f6852efd0e17f8d742d80f274e779b4459266d47c3523481c7</code>
+        </div>
+        <a href="https://basescan.org/tx/0x53bd4a8c3f5ef4f6852efd0e17f8d742d80f274e779b4459266d47c3523481c7" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Uniswap V4 Modify Liquidities (Position Manager)</b>
+          <span>2026-05-05 · Block 45614454 · Treasury → Uniswap V4 Position Manager (0x7c5f5a4b...)</span>
+          <code>0x5b12d8e314dba3dae2c4b3fdfccbf5d583735623bc3ef71e85486b919d343aa4</code>
+        </div>
+        <a href="https://basescan.org/tx/0x5b12d8e314dba3dae2c4b3fdfccbf5d583735623bc3ef71e85486b919d343aa4" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Uniswap V4 Modify Liquidities (Second Position)</b>
+          <span>2026-05-05 · Block 45613353 · Treasury → Position Manager</span>
+          <code>0x182b188061dc3d7e03bdb9795fc00d1be82e05b274155bfb50440c6b2c50fd35</code>
+        </div>
+        <a href="https://basescan.org/tx/0x182b188061dc3d7e03bdb9795fc00d1be82e05b274155bfb50440c6b2c50fd35" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Uniswap V4 Swap via Universal Router</b>
+          <span>2026-05-27 · Block 46549851 · Treasury → Uniswap V4 Universal Router (0x6ff5693b...)</span>
+          <code>0x2fa2ab371131b282437d9d788c7ba9716806a78a00cc03dd405797b6e9f2acf9</code>
+        </div>
+        <a href="https://basescan.org/tx/0x2fa2ab371131b282437d9d788c7ba9716806a78a00cc03dd405797b6e9f2acf9" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+    </div>
+
+    <!-- 4. CONTRACT DEPLOYMENTS & WHITELIST GATES -->
+    <h3 class="proof-group-title">4 · Core Asset Deployments &amp; Compliance Whitelist Gates</h3>
+    <div class="proof-list">
+      <div class="proof-row">
+        <div>
+          <b>NVP-1 Permissioned Property Share Deployment</b>
+          <span>2026-10-12 · Block 52510617 &amp; 52510752 · Create: NovaPropertyShare (NVP-1) at 0x11b229E0...</span>
+          <code>0x2f634006e6b72fdb4a8c0b0edf8a58ca3f46b467e4a0a6ab03b3a0a13163edc8</code>
+        </div>
+        <a href="https://basescan.org/tx/0x2f634006e6b72fdb4a8c0b0edf8a58ca3f46b467e4a0a6ab03b3a0a13163edc8" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Initial Set Whitelist() Gates on NVP-1</b>
+          <span>2026-10-12 · Blocks 52511289, 52511290, 52513454 · Treasury configures transfer eligibility</span>
+          <code>0xfc87764b... · 0xdbaae080... · 0xa09b9ff1...</code>
+        </div>
+        <a href="https://basescan.org/tx/0xa09b9ff1a43ff7eca8bca6d5e3bb5b781ad9947e5bf9f5f731b8e989bf9da213" target="_blank" rel="noopener">Latest Set Whitelist ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>NovaDvPSettlement (V1) Deployment</b>
+          <span>2026-10-15 · Block 52634066 · Create: NovaDvPSettlement</span>
+          <code>0x6488179479b595699233e73438314ebd4a30d485fda0e834e6634cec0af83bc1</code>
+        </div>
+        <a href="https://basescan.org/tx/0x6488179479b595699233e73438314ebd4a30d485fda0e834e6634cec0af83bc1" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>NovaDvPSettlementV2 Deployment (Current Active DvP)</b>
+          <span>2026-10-15 · Block 52636631 · Create: NovaDvPSettlementV2 at 0xB850729c96e7eC7e38bf188a6392F44602C96e4F</span>
+          <code>0xffeca4b35e63a4d65856badbbfee6340f2c2d7c4b7054cc01d274eac285520f8</code>
+        </div>
+        <a href="https://basescan.org/tx/0xffeca4b35e63a4d65856badbbfee6340f2c2d7c4b7054cc01d274eac285520f8" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Active Whitelist() Compliance Gate for Investor 0x66e9...6767</b>
+          <span>2026-11-23 · Block 61330175 · Treasury → NVP-1 Whitelist()</span>
+          <code>0xa11dea0e70bed4c4a1b65aebe6191e1c2d7f4a2ebba16ef157d37d6b2866a107</code>
+        </div>
+        <a href="https://basescan.org/tx/0xa11dea0e70bed4c4a1b65aebe6191e1c2d7f4a2ebba16ef157d37d6b2866a107" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>NovaAssetNFT (ERC-721) Deployment &amp; Minting</b>
+          <span>2026-11-30 · Block 64423160 · Create: NovaAssetNFT at 0x24d70d09bf25F090b4029E879eA847674768D085</span>
+          <code>0xcb6052c2d59db35004ccf403662b514a846f329b993f15e15569002f6d678565</code>
+        </div>
+        <a href="https://basescan.org/tx/0xcb6052c2d59db35004ccf403662b514a846f329b993f15e15569002f6d678565" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>EvidenceAnchor Contract Deployment</b>
+          <span>2026-12-14 · Block 70467035 · Create: EvidenceAnchor at 0xE4646e013fBa05619B4E4b53a645f65270dFbaDB</span>
+          <code>0x0d7539232b9aa6f572eea0e9e367b46dc330bb6ef924ceda6e0d2325dae1df6b</code>
+        </div>
+        <a href="https://basescan.org/tx/0x0d7539232b9aa6f572eea0e9e367b46dc330bb6ef924ceda6e0d2325dae1df6b" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+    </div>
+
+    <!-- 5. SUBSCRIPTION / BUY LEG -->
+    <h3 class="proof-group-title">5 · Subscription / Buy Leg (Investor pays DKHYR → Receives NVP-1)</h3>
+    <div class="proof-list">
+      <div class="proof-row">
+        <div>
+          <b>Atomic DvP Subscription · 500 DKHYR → 5 NVP-1</b>
+          <span>2026-10-15 · Block 52637043 · Investor 0x66e9...6767 pays 500 DKHYR; Treasury sends 5 NVP-1</span>
+          <code>0x69aaa0cc717ba9ec414d0dccbc167c49af829e4d459e5de79b5482b99085b4ab</code>
+        </div>
+        <a href="https://basescan.org/tx/0x69aaa0cc717ba9ec414d0dccbc167c49af829e4d459e5de79b5482b99085b4ab" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Atomic DvP Subscription · 500 DKHYR → 5 NVP-1 (V1 Settlement)</b>
+          <span>2026-10-15 · Block 52635071 · Investor → Treasury 500 DKHYR; Treasury → Investor 5 NVP-1</span>
+          <code>0x1a04cf220d364b7a05a7492e32fe093831975f5636e49e4b17de9245cadc6101</code>
+        </div>
+        <a href="https://basescan.org/tx/0x1a04cf220d364b7a05a7492e32fe093831975f5636e49e4b17de9245cadc6101" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Atomic DvP Settlement V2 (Subscription / Transfer Leg)</b>
+          <span>2026-11-24 · Block 61808944 · Treasury calls NovaDvPSettlementV2</span>
+          <code>0x7017224fb1fcfe285844aed13dcfe0dc50d7226f3303df2f268fa77700143ede</code>
+        </div>
+        <a href="https://basescan.org/tx/0x7017224fb1fcfe285844aed13dcfe0dc50d7226f3303df2f268fa77700143ede" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>DKHYR Subscription Cash Inflow (Investor → Treasury)</b>
+          <span>2026-10-12 · Block 52513987 · 500 DKHYR cash leg</span>
+          <code>0x7f100700f531634fd162fc106bd6839bf7b2a0e4529d195a8cbb70376c7ebe2b</code>
+        </div>
+        <a href="https://basescan.org/tx/0x7f100700f531634fd162fc106bd6839bf7b2a0e4529d195a8cbb70376c7ebe2b" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>DKHYR Subscription Inflow (Investor → Treasury)</b>
+          <span>2026-11-24 · Block 61644218 · 5,000 DKHYR cash leg</span>
+          <code>0xca770f9fd661fde7d80cd39505c607d3413eee317e8e42044c77525bdd573338</code>
+        </div>
+        <a href="https://basescan.org/tx/0xca770f9fd661fde7d80cd39505c607d3413eee317e8e42044c77525bdd573338" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+    </div>
+
+    <!-- 6. REDEMPTION / SELL / GRAB LEG -->
+    <h3 class="proof-group-title">6 · Redemption / Sell &amp; Grab Leg (Investor returns NVP-1 → Receives DKHYR)</h3>
+    <div class="proof-list">
+      <div class="proof-row">
+        <div>
+          <b>Formal Redemption DvP #1 · 100,000 DKHYR paid out ← 10 NVP-1 returned</b>
+          <span>2026-12-14 · Block 70472138 · NovaDvPSettlementV2 · Treasury → Investor 100,000 DKHYR; Investor → Treasury 10 NVP-1</span>
+          <code>0x38a758ed8bdcc449c8490d8ea6f98e400b82a1967d304b4b0856842a54787086</code>
+        </div>
+        <a href="https://basescan.org/tx/0x38a758ed8bdcc449c8490d8ea6f98e400b82a1967d304b4b0856842a54787086" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Formal Redemption DvP #2 · 100,000 DKHYR paid out ← 10 NVP-1 returned</b>
+          <span>2026-12-15 · Block 70699849 · NovaDvPSettlementV2 · Treasury → Investor 100,000 DKHYR; Investor → Treasury 10 NVP-1</span>
+          <code>0x06b1801906158b5485c07fa229ff53e97cf5d0920b9cb2d57aef88a84cbfbe46</code>
+        </div>
+        <a href="https://basescan.org/tx/0x06b1801906158b5485c07fa229ff53e97cf5d0920b9cb2d57aef88a84cbfbe46" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Earlier Redemption DvP · 5,000 DKHYR Leg</b>
+          <span>2026-12-01 · Block 64890281 · NovaDvPSettlementV2 · Investor returns NVP-1, Treasury sends 5,000 DKHYR</span>
+          <code>0x4fc0261bcf8b84a7409cd7e6aeafa06589bd5274f46ab507e27a6a0bf4029841</code>
+        </div>
+        <a href="https://basescan.org/tx/0x4fc0261bcf8b84a7409cd7e6aeafa06589bd5274f46ab507e27a6a0bf4029841" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Earlier Redemption DvP · 5,000 DKHYR Leg</b>
+          <span>2026-12-02 · Block 64901252 · NovaDvPSettlementV2 · 5,000 DKHYR redemption leg</span>
+          <code>0xb4c8f0891354e2d96f2062f6987fee7503ada373198aaf9727363d1486d89776</code>
+        </div>
+        <a href="https://basescan.org/tx/0xb4c8f0891354e2d96f2062f6987fee7503ada373198aaf9727363d1486d89776" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Direct DKHYR Redemption / Liquidity Payout</b>
+          <span>2026-12-15 · Block 70767230 · Investor → Treasury 100 DKHYR (final reconciliation leg)</span>
+          <code>0x5e7dd7b226727afebfe714dff8fe9a91bf59c693da0b91deee9d2bac94fabde5</code>
+        </div>
+        <a href="https://basescan.org/tx/0x5e7dd7b226727afebfe714dff8fe9a91bf59c693da0b91deee9d2bac94fabde5" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+    </div>
+
+    <!-- 7. EVIDENCE ANCHORING & FAIL-CLOSED PROOF -->
+    <h3 class="proof-group-title">7 · Evidence Anchoring &amp; Fail-Closed Atomic Proof</h3>
+    <div class="proof-list">
+      <div class="proof-row">
+        <div>
+          <b>Valid EvidenceAnchor Commitment #1 (Correlation ID 15359ec0...)</b>
+          <span>2026-12-14 · Block 70467058 · Emits EvidenceAnchored(0x532a1ebd..., 3f773338..., 1797330014)</span>
+          <code>0x5dfd4881ced07e9ac8dfea101847783dd13f84aa1b1c1753f3da756a43dd7c3d</code>
+        </div>
+        <a href="https://basescan.org/tx/0x5dfd4881ced07e9ac8dfea101847783dd13f84aa1b1c1753f3da756a43dd7c3d" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Valid EvidenceAnchor Commitment #2</b>
+          <span>2026-12-15 · Block 70698195 · Treasury → EvidenceAnchor (0xE4646e...) </span>
+          <code>0xf023de8c0a43149ef747cd1b2a37414a57cb75e970fe47f97d0c0686ca5738fe</code>
+        </div>
+        <a href="https://basescan.org/tx/0xf023de8c0a43149ef747cd1b2a37414a57cb75e970fe47f97d0c0686ca5738fe" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Fail-Closed Atomic DvP Reverted #1 (Both legs reverted)</b>
+          <span>2026-12-14 · Block 70456088 · Settle DvP reverted (no partial settlement)</span>
+          <code>0xd7094f3252df2738bb18310447491c8a0239d66348e6f8cfa56fbdbe5a072c94</code>
+        </div>
+        <a href="https://basescan.org/tx/0xd7094f3252df2738bb18310447491c8a0239d66348e6f8cfa56fbdbe5a072c94" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+      <div class="proof-row">
+        <div>
+          <b>Fail-Closed Atomic DvP Reverted #2 (Both legs reverted)</b>
+          <span>2026-12-14 · Block 70459879 · Settle DvP reverted (no partial settlement)</span>
+          <code>0x1c98fcec99fc4f25d65f52fd7287f1bdfed167ac2633de15c128963a47985bf6</code>
+        </div>
+        <a href="https://basescan.org/tx/0x1c98fcec99fc4f25d65f52fd7287f1bdfed167ac2633de15c128963a47985bf6" target="_blank" rel="noopener">Receipt ↗</a>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Lifecycle Summary:</strong> Nova Global Keys has demonstrated the complete institutional RWA loop on Base Mainnet:
+      <strong>Cross-Chain ETH Funding → DKHYR Deployment → Uniswap V4 Liquidity + EIP-7702 → NVP-1 / NovaAssetNFT / Whitelist → Subscription (Buy Leg: DKHYR → NVP-1) ↔ Redemption (Sell/Grab Leg: NVP-1 → DKHYR) → SHA-256 Evidence Anchoring + Fail-Closed Reverts.</strong>
+      All transaction receipts are independently inspectable on BaseScan.
+    </div>
+  </div>
+</section>
